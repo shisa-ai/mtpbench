@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# pi (coding agent workspace)
+.pi/
+
+# Per-run server pid files (logs and JSON are committed as results)
+runs/*/*.pid
+runs/*.pid
+*.pid
+
+# Editor / OS cruft
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/

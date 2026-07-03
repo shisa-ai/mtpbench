@@ -1,0 +1,399 @@
+mode=base
+model=/models/gguf/gemma-4-31B_q4_0-it.gguf
+draft_model=/models/gguf/gemma-4-31B-it-Q8_0-MTP.gguf
+url=http://127.0.0.1:8001
+cache_k=f16
+cache_v=f16
+log=/home/lhl/mtpbench/runs/20260629-145145/server-base.log
+0.00.035.088 I log_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.035.090 I device_info:
+0.00.035.105 I   - ROCm0   : AMD Radeon RX 7900 XTX (24560 MiB, 24488 MiB free)
+0.00.035.107 I   - CPU     : AMD Ryzen 9 5950X 16-Core Processor (64192 MiB, 64192 MiB free)
+0.00.035.137 I system_info: n_threads = 16 (n_threads_batch = 16) / 32 | ROCm : NO_VMM = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.035.139 I srv  llama_server: n_parallel is set to auto, using n_parallel = 4 and kv_unified = true
+0.00.035.166 I srv          init: running without SSL
+0.00.035.197 I srv          init: using 31 threads for HTTP server
+0.00.035.273 I srv         start: binding port with default address family
+0.00.036.411 I srv  llama_server: loading model
+0.00.036.416 I srv    load_model: loading model '/models/gguf/gemma-4-31B_q4_0-it.gguf'
+0.00.036.432 I common_init_result: fitting params to device memory ...
+0.00.036.432 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.00.716.116 W load: override 'tokenizer.ggml.add_bos_token' to 'true' for Gemma4
+0.00.769.645 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.769.984 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.788.489 W load: special_eog_ids contains '<|tool_response>', removing '</s>' token from EOG list
+0.04.348.437 W llama_context: n_ctx_seq (4096) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.04.427.681 I common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.04.502.854 I srv    load_model: initializing slots, n_slots = 4
+0.04.554.323 W common_speculative_init: no implementations specified for speculative decoding
+0.04.554.326 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
+0.04.554.329 I slot   load_model: id  1 | task -1 | new slot, n_ctx = 4096
+0.04.554.329 I slot   load_model: id  2 | task -1 | new slot, n_ctx = 4096
+0.04.554.330 I slot   load_model: id  3 | task -1 | new slot, n_ctx = 4096
+0.04.554.352 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+0.04.554.352 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+0.04.554.352 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+0.04.554.353 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 256
+0.04.554.367 I srv          init: idle slots will be saved to prompt cache and cleared upon starting a new task
+0.04.559.948 I init: chat template, example_format: '<|turn>system
+<|think|>
+You are a helpful assistant<turn|>
+<|turn>user
+Hello<turn|>
+<|turn>model
+Hi there<turn|>
+<|turn>user
+How are you?<turn|>
+<|turn>model
+'
+0.04.560.509 I srv          init: init: chat template, thinking = 1
+0.04.560.533 I srv  llama_server: model loaded
+0.04.560.536 I srv  llama_server: server is listening on http://127.0.0.1:8001
+0.04.560.540 I srv  update_slots: all slots are idle
+0.06.400.549 I srv  params_from_: Chat format: peg-gemma4
+0.06.400.696 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.06.400.699 I srv  get_availabl: updating prompt cache
+0.06.400.704 I srv          load:  - looking for better prompt, base f_keep = -1.000, sim = 0.000
+0.06.400.709 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 4096 tokens, 8589934592 est)
+0.06.400.710 I srv  get_availabl: prompt cache update took 0.01 ms
+0.06.400.758 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.06.400.760 I slot process_sing: id  0 | task -1 | saving idle slot to prompt cache
+0.06.400.761 I slot prompt_clear: id  0 | task -1 | clearing prompt with 0 tokens
+0.06.400.770 I slot process_sing: id  1 | task -1 | saving idle slot to prompt cache
+0.06.400.770 I slot prompt_clear: id  1 | task -1 | clearing prompt with 0 tokens
+0.06.400.775 I slot process_sing: id  2 | task -1 | saving idle slot to prompt cache
+0.06.400.775 I slot prompt_clear: id  2 | task -1 | clearing prompt with 0 tokens
+0.06.454.685 I slot create_check: id  3 | task 0 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 7, n_tokens = 8, size = 6.251 MiB)
+0.09.505.543 I slot print_timing: id  3 | task 0 | n_decoded =    100, tg =  34.50 t/s
+0.10.555.923 I slot print_timing: id  3 | task 0 | prompt eval time =     205.93 ms /    30 tokens (    6.86 ms per token,   145.68 tokens per second)
+0.10.555.927 I slot print_timing: id  3 | task 0 |        eval time =    3949.20 ms /   136 tokens (   29.04 ms per token,    34.44 tokens per second)
+0.10.555.927 I slot print_timing: id  3 | task 0 |       total time =    4155.13 ms /   166 tokens
+0.10.555.930 I slot print_timing: id  3 | task 0 |    graphs reused =        135
+0.10.555.954 I slot      release: id  3 | task 0 | stop processing: n_tokens = 165, truncated = 0
+0.10.555.957 I srv  update_slots: all slots are idle
+0.10.557.785 I srv  params_from_: Chat format: peg-gemma4
+0.10.557.885 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.326 (> 0.100 thold), f_keep = 0.091
+0.10.557.885 I srv  get_availabl: updating prompt cache
+0.10.557.907 W srv   prompt_save:  - saving prompt with length 165, total state size = 141.802 MiB (draft: 0.000 MiB)
+0.10.585.730 I srv          load:  - looking for better prompt, base f_keep = 0.091, sim = 0.326
+0.10.585.734 I srv        update:  - cache state: 1 prompts, 148.053 MiB (limits: 8192.000 MiB, 4096 tokens, 9129 est)
+0.10.585.735 I srv        update:    - prompt 0x5613c2908210:     165 tokens, checkpoints:  1,   148.053 MiB
+0.10.585.735 I srv  get_availabl: prompt cache update took 27.85 ms
+0.10.585.783 I slot launch_slot_: id  3 | task 139 | processing task, is_child = 0
+0.10.585.784 I slot process_sing: id  0 | task -1 | saving idle slot to prompt cache
+0.10.585.784 I slot prompt_clear: id  0 | task -1 | clearing prompt with 0 tokens
+0.10.585.791 I slot process_sing: id  1 | task -1 | saving idle slot to prompt cache
+0.10.585.791 I slot prompt_clear: id  1 | task -1 | clearing prompt with 0 tokens
+0.10.585.795 I slot process_sing: id  2 | task -1 | saving idle slot to prompt cache
+0.10.585.796 I slot prompt_clear: id  2 | task -1 | clearing prompt with 0 tokens
+0.10.585.806 W slot update_slots: id  3 | task 139 | erased invalidated context checkpoint (pos_min = 0, pos_max = 7, n_tokens = 8, n_swa = 1024, pos_next = 0, size = 6.251 MiB)
+0.10.632.757 I slot create_check: id  3 | task 139 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 7, n_tokens = 8, size = 6.251 MiB)
+0.13.638.856 I slot print_timing: id  3 | task 139 | n_decoded =    100, tg =  34.55 t/s
+0.16.642.463 I slot print_timing: id  3 | task 139 | n_decoded =    203, tg =  34.42 t/s
+0.19.665.032 I slot print_timing: id  3 | task 139 | n_decoded =    305, tg =  34.19 t/s
+0.22.679.839 I slot print_timing: id  3 | task 139 | n_decoded =    407, tg =  34.10 t/s
+0.25.687.057 I slot print_timing: id  3 | task 139 | n_decoded =    508, tg =  34.00 t/s
+0.25.806.981 I slot print_timing: id  3 | task 139 | prompt eval time =     158.60 ms /    46 tokens (    3.45 ms per token,   290.04 tokens per second)
+0.25.806.983 I slot print_timing: id  3 | task 139 |        eval time =   15062.57 ms /   512 tokens (   29.42 ms per token,    33.99 tokens per second)
+0.25.806.984 I slot print_timing: id  3 | task 139 |       total time =   15221.17 ms /   558 tokens
+0.25.806.984 I slot print_timing: id  3 | task 139 |    graphs reused =        643
+0.25.806.997 I slot      release: id  3 | task 139 | stop processing: n_tokens = 557, truncated = 0
+0.25.807.004 I srv  update_slots: all slots are idle
+0.25.809.095 I srv  params_from_: Chat format: peg-gemma4
+0.25.809.195 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.273 (> 0.100 thold), f_keep = 0.027
+0.25.809.195 I srv  get_availabl: updating prompt cache
+0.25.809.231 W srv   prompt_save:  - saving prompt with length 557, total state size = 478.686 MiB (draft: 0.000 MiB)
+0.25.940.023 I srv          load:  - looking for better prompt, base f_keep = 0.027, sim = 0.273
+0.25.940.030 I srv        update:  - cache state: 2 prompts, 632.991 MiB (limits: 8192.000 MiB, 4096 tokens, 9343 est)
+0.25.940.031 I srv        update:    - prompt 0x5613c2908210:     165 tokens, checkpoints:  1,   148.053 MiB
+0.25.940.032 I srv        update:    - prompt 0x5613c32a19f0:     557 tokens, checkpoints:  1,   484.937 MiB
+0.25.940.033 I srv  get_availabl: prompt cache update took 130.84 ms
+0.25.940.080 I slot launch_slot_: id  3 | task 654 | processing task, is_child = 0
+0.25.940.081 I slot process_sing: id  0 | task -1 | saving idle slot to prompt cache
+0.25.940.081 I slot prompt_clear: id  0 | task -1 | clearing prompt with 0 tokens
+0.25.940.090 I slot process_sing: id  1 | task -1 | saving idle slot to prompt cache
+0.25.940.090 I slot prompt_clear: id  1 | task -1 | clearing prompt with 0 tokens
+0.25.940.096 I slot process_sing: id  2 | task -1 | saving idle slot to prompt cache
+0.25.940.096 I slot prompt_clear: id  2 | task -1 | clearing prompt with 0 tokens
+0.25.940.108 W slot update_slots: id  3 | task 654 | erased invalidated context checkpoint (pos_min = 0, pos_max = 7, n_tokens = 8, n_swa = 1024, pos_next = 0, size = 6.251 MiB)
+0.25.987.651 I slot create_check: id  3 | task 654 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 7, n_tokens = 8, size = 6.251 MiB)
+0.28.994.617 I slot print_timing: id  3 | task 654 | n_decoded =    100, tg =  34.55 t/s
+0.32.002.063 I slot print_timing: id  3 | task 654 | n_decoded =    203, tg =  34.39 t/s
+0.35.023.285 I slot print_timing: id  3 | task 654 | n_decoded =    305, tg =  34.18 t/s
+0.38.038.194 I slot print_timing: id  3 | task 654 | n_decoded =    407, tg =  34.09 t/s
+0.41.052.225 I slot print_timing: id  3 | task 654 | n_decoded =    508, tg =  33.97 t/s
+0.41.172.030 I slot print_timing: id  3 | task 654 | prompt eval time =     159.74 ms /    55 tokens (    2.90 ms per token,   344.31 tokens per second)
+0.41.172.032 I slot print_timing: id  3 | task 654 |        eval time =   15072.18 ms /   512 tokens (   29.44 ms per token,    33.97 tokens per second)
+0.41.172.033 I slot print_timing: id  3 | task 654 |       total time =   15231.92 ms /   567 tokens
+0.41.172.034 I slot print_timing: id  3 | task 654 |    graphs reused =       1151
+0.41.172.048 I slot      release: id  3 | task 654 | stop processing: n_tokens = 566, truncated = 0
+0.41.172.056 I srv  update_slots: all slots are idle
+0.41.173.854 I srv  params_from_: Chat format: peg-gemma4
+0.41.173.956 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.208 (> 0.100 thold), f_keep = 0.019
+0.41.173.957 I srv  get_availabl: updating prompt cache
+0.41.173.984 W srv   prompt_save:  - saving prompt with length 566, total state size = 486.421 MiB (draft: 0.000 MiB)
+0.41.560.417 I srv          load:  - looking for better prompt, base f_keep = 0.019, sim = 0.208
+0.41.560.422 I srv        update:  - cache state: 3 prompts, 1125.662 MiB (limits: 8192.000 MiB, 4096 tokens, 9373 est)
+0.41.560.423 I srv        update:    - prompt 0x5613c2908210:     165 tokens, checkpoints:  1,   148.053 MiB
+0.41.560.424 I srv        update:    - prompt 0x5613c32a19f0:     557 tokens, checkpoints:  1,   484.937 MiB
+0.41.560.424 I srv        update:    - prompt 0x5613c25ef630:     566 tokens, checkpoints:  1,   492.672 MiB
+0.41.560.425 I srv  get_availabl: prompt cache update took 386.47 ms
+0.41.560.481 I slot launch_slot_: id  3 | task 1169 | processing task, is_child = 0
+0.41.560.481 I slot process_sing: id  0 | task -1 | saving idle slot to prompt cache
+0.41.560.482 I slot prompt_clear: id  0 | task -1 | clearing prompt with 0 tokens
+0.41.560.490 I slot process_sing: id  1 | task -1 | saving idle slot to prompt cache
+0.41.560.491 I slot prompt_clear: id  1 | task -1 | clearing prompt with 0 tokens
+0.41.560.495 I slot process_sing: id  2 | task -1 | saving idle slot to prompt cache
+0.41.560.495 I slot prompt_clear: id  2 | task -1 | clearing prompt with 0 tokens
+0.41.560.507 W slot update_slots: id  3 | task 1169 | erased invalidated context checkpoint (pos_min = 0, pos_max = 7, n_tokens = 8, n_swa = 1024, pos_next = 0, size = 6.251 MiB)
+0.41.608.267 I slot create_check: id  3 | task 1169 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 7, n_tokens = 8, size = 6.251 MiB)
+0.44.614.100 I slot print_timing: id  3 | task 1169 | n_decoded =    100, tg =  34.55 t/s
+0.47.625.344 I slot print_timing: id  3 | task 1169 | n_decoded =    203, tg =  34.37 t/s
+0.50.646.121 I slot print_timing: id  3 | task 1169 | n_decoded =    305, tg =  34.17 t/s
+0.53.659.266 I slot print_timing: id  3 | task 1169 | n_decoded =    407, tg =  34.09 t/s
+0.56.671.680 I slot print_timing: id  3 | task 1169 | n_decoded =    508, tg =  33.98 t/s
+0.56.791.666 I slot print_timing: id  3 | task 1169 | prompt eval time =     159.26 ms /    53 tokens (    3.00 ms per token,   332.79 tokens per second)
+0.56.791.669 I slot print_timing: id  3 | task 1169 |        eval time =   15071.90 ms /   512 tokens (   29.44 ms per token,    33.97 tokens per second)
+0.56.791.670 I slot print_timing: id  3 | task 1169 |       total time =   15231.16 ms /   565 tokens
+0.56.791.670 I slot print_timing: id  3 | task 1169 |    graphs reused =       1659
+0.56.791.687 I slot      release: id  3 | task 1169 | stop processing: n_tokens = 564, truncated = 0
+0.56.791.695 I srv  update_slots: all slots are idle
+0.56.793.689 I srv  params_from_: Chat format: peg-gemma4
+0.56.793.787 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.190 (> 0.100 thold), f_keep = 0.020
+0.56.793.789 I srv  get_availabl: updating prompt cache
+0.56.793.842 W srv   prompt_save:  - saving prompt with length 564, total state size = 484.702 MiB (draft: 0.000 MiB)
+0.57.116.865 I srv          load:  - looking for better prompt, base f_keep = 0.020, sim = 0.190
+0.57.116.871 I srv        update:  - cache state: 4 prompts, 1616.616 MiB (limits: 8192.000 MiB, 4096 tokens, 9384 est)
+0.57.116.872 I srv        update:    - prompt 0x5613c2908210:     165 tokens, checkpoints:  1,   148.053 MiB
+0.57.116.873 I srv        update:    - prompt 0x5613c32a19f0:     557 tokens, checkpoints:  1,   484.937 MiB
+0.57.116.876 I srv        update:    - prompt 0x5613c25ef630:     566 tokens, checkpoints:  1,   492.672 MiB
+0.57.116.883 I srv        update:    - prompt 0x5613c25f09b0:     564 tokens, checkpoints:  1,   490.953 MiB
+0.57.116.885 I srv  get_availabl: prompt cache update took 323.10 ms
+0.57.116.935 I slot launch_slot_: id  3 | task 1684 | processing task, is_child = 0
+0.57.116.936 I slot process_sing: id  0 | task -1 | saving idle slot to prompt cache
+0.57.116.937 I slot prompt_clear: id  0 | task -1 | clearing prompt with 0 tokens
+0.57.116.945 I slot process_sing: id  1 | task -1 | saving idle slot to prompt cache
+0.57.116.945 I slot prompt_clear: id  1 | task -1 | clearing prompt with 0 tokens
+0.57.116.950 I slot process_sing: id  2 | task -1 | saving idle slot to prompt cache
+0.57.116.950 I slot prompt_clear: id  2 | task -1 | clearing prompt with 0 tokens
+0.57.116.963 W slot update_slots: id  3 | task 1684 | erased invalidated context checkpoint (pos_min = 0, pos_max = 7, n_tokens = 8, n_swa = 1024, pos_next = 0, size = 6.251 MiB)
+0.57.164.739 I slot create_check: id  3 | task 1684 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 7, n_tokens = 8, size = 6.251 MiB)
+1.00.180.438 I slot print_timing: id  3 | task 1684 | n_decoded =    100, tg =  34.46 t/s
+1.03.200.404 I slot print_timing: id  3 | task 1684 | n_decoded =    203, tg =  34.28 t/s
+1.06.226.756 I slot print_timing: id  3 | task 1684 | n_decoded =    305, tg =  34.08 t/s
+1.09.249.867 I slot print_timing: id  3 | task 1684 | n_decoded =    407, tg =  34.00 t/s
+1.12.271.009 I slot print_timing: id  3 | task 1684 | n_decoded =    508, tg =  33.88 t/s
+1.12.391.272 I slot print_timing: id  3 | task 1684 | prompt eval time =     161.30 ms /    58 tokens (    2.78 ms per token,   359.59 tokens per second)
+1.12.391.275 I slot print_timing: id  3 | task 1684 |        eval time =   15113.00 ms /   512 tokens (   29.52 ms per token,    33.88 tokens per second)
+1.12.391.276 I slot print_timing: id  3 | task 1684 |       total time =   15274.30 ms /   570 tokens
+1.12.391.276 I slot print_timing: id  3 | task 1684 |    graphs reused =       2167
+1.12.391.295 I slot      release: id  3 | task 1684 | stop processing: n_tokens = 569, truncated = 0
+1.12.391.307 I srv  update_slots: all slots are idle
+1.12.393.003 I srv  params_from_: Chat format: peg-gemma4
+1.12.393.109 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.256 (> 0.100 thold), f_keep = 0.019
+1.12.393.111 I srv  get_availabl: updating prompt cache
+1.12.393.169 W srv   prompt_save:  - saving prompt with length 569, total state size = 488.999 MiB (draft: 0.000 MiB)
+1.12.749.782 I srv          load:  - looking for better prompt, base f_keep = 0.019, sim = 0.256
+1.12.749.788 I srv        update:  - cache state: 5 prompts, 2111.866 MiB (limits: 8192.000 MiB, 4096 tokens, 9391 est)
+1.12.749.789 I srv        update:    - prompt 0x5613c2908210:     165 tokens, checkpoints:  1,   148.053 MiB
+1.12.749.789 I srv        update:    - prompt 0x5613c32a19f0:     557 tokens, checkpoints:  1,   484.937 MiB
+1.12.749.790 I srv        update:    - prompt 0x5613c25ef630:     566 tokens, checkpoints:  1,   492.672 MiB
+1.12.749.790 I srv        update:    - prompt 0x5613c25f09b0:     564 tokens, checkpoints:  1,   490.953 MiB
+1.12.749.790 I srv        update:    - prompt 0x5613c3286690:     569 tokens, checkpoints:  1,   495.250 MiB
+1.12.749.797 I srv  get_availabl: prompt cache update took 356.68 ms
+1.12.749.849 I slot launch_slot_: id  3 | task 2199 | processing task, is_child = 0
+1.12.749.850 I slot process_sing: id  0 | task -1 | saving idle slot to prompt cache
+1.12.749.850 I slot prompt_clear: id  0 | task -1 | clearing prompt with 0 tokens
+1.12.749.859 I slot process_sing: id  1 | task -1 | saving idle slot to prompt cache
+1.12.749.860 I slot prompt_clear: id  1 | task -1 | clearing prompt with 0 tokens
+1.12.749.864 I slot process_sing: id  2 | task -1 | saving idle slot to prompt cache
+1.12.749.865 I slot prompt_clear: id  2 | task -1 | clearing prompt with 0 tokens
+1.12.749.877 W slot update_slots: id  3 | task 2199 | erased invalidated context checkpoint (pos_min = 0, pos_max = 7, n_tokens = 8, n_swa = 1024, pos_next = 0, size = 6.251 MiB)
+1.12.797.606 I slot create_check: id  3 | task 2199 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 7, n_tokens = 8, size = 6.251 MiB)
+1.15.844.096 I slot print_timing: id  3 | task 2199 | n_decoded =    100, tg =  34.51 t/s
+1.18.856.451 I slot print_timing: id  3 | task 2199 | n_decoded =    203, tg =  34.35 t/s
+1.21.878.206 I slot print_timing: id  3 | task 2199 | n_decoded =    305, tg =  34.15 t/s
+1.24.896.520 I slot print_timing: id  3 | task 2199 | n_decoded =    407, tg =  34.06 t/s
+1.27.906.942 I slot print_timing: id  3 | task 2199 | n_decoded =    508, tg =  33.96 t/s
+1.28.026.965 I slot print_timing: id  3 | task 2199 | prompt eval time =     196.83 ms /    43 tokens (    4.58 ms per token,   218.46 tokens per second)
+1.28.026.967 I slot print_timing: id  3 | task 2199 |        eval time =   15080.25 ms /   512 tokens (   29.45 ms per token,    33.95 tokens per second)
+1.28.026.968 I slot print_timing: id  3 | task 2199 |       total time =   15277.09 ms /   555 tokens
+1.28.026.968 I slot print_timing: id  3 | task 2199 |    graphs reused =       2675
+1.28.026.981 I slot      release: id  3 | task 2199 | stop processing: n_tokens = 554, truncated = 0
+1.28.026.989 I srv  update_slots: all slots are idle
+1.28.028.821 I srv  params_from_: Chat format: peg-gemma4
+1.28.028.923 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.256 (> 0.100 thold), f_keep = 0.020
+1.28.028.924 I srv  get_availabl: updating prompt cache
+1.28.028.958 W srv   prompt_save:  - saving prompt with length 554, total state size = 476.108 MiB (draft: 0.000 MiB)
+1.28.462.343 I srv          load:  - looking for better prompt, base f_keep = 0.020, sim = 0.256
+1.28.462.349 I srv        update:  - cache state: 6 prompts, 2594.225 MiB (limits: 8192.000 MiB, 4096 tokens, 9394 est)
+1.28.462.350 I srv        update:    - prompt 0x5613c2908210:     165 tokens, checkpoints:  1,   148.053 MiB
+1.28.462.350 I srv        update:    - prompt 0x5613c32a19f0:     557 tokens, checkpoints:  1,   484.937 MiB
+1.28.462.351 I srv        update:    - prompt 0x5613c25ef630:     566 tokens, checkpoints:  1,   492.672 MiB
+1.28.462.351 I srv        update:    - prompt 0x5613c25f09b0:     564 tokens, checkpoints:  1,   490.953 MiB
+1.28.462.352 I srv        update:    - prompt 0x5613c3286690:     569 tokens, checkpoints:  1,   495.250 MiB
+1.28.462.352 I srv        update:    - prompt 0x5613c295c830:     554 tokens, checkpoints:  1,   482.359 MiB
+1.28.462.353 I srv  get_availabl: prompt cache update took 433.43 ms
+1.28.462.405 I slot launch_slot_: id  3 | task 2714 | processing task, is_child = 0
+1.28.462.405 I slot process_sing: id  0 | task -1 | saving idle slot to prompt cache
+1.28.462.406 I slot prompt_clear: id  0 | task -1 | clearing prompt with 0 tokens
+1.28.462.414 I slot process_sing: id  1 | task -1 | saving idle slot to prompt cache
+1.28.462.414 I slot prompt_clear: id  1 | task -1 | clearing prompt with 0 tokens
+1.28.462.419 I slot process_sing: id  2 | task -1 | saving idle slot to prompt cache
+1.28.462.419 I slot prompt_clear: id  2 | task -1 | clearing prompt with 0 tokens
+1.28.462.431 W slot update_slots: id  3 | task 2714 | erased invalidated context checkpoint (pos_min = 0, pos_max = 7, n_tokens = 8, n_swa = 1024, pos_next = 0, size = 6.251 MiB)
+1.28.510.257 I slot create_check: id  3 | task 2714 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 7, n_tokens = 8, size = 6.251 MiB)
+1.31.555.612 I slot print_timing: id  3 | task 2714 | n_decoded =    100, tg =  34.52 t/s
+1.34.568.360 I slot print_timing: id  3 | task 2714 | n_decoded =    200, tg =  33.84 t/s
+1.37.590.234 I slot print_timing: id  3 | task 2714 | n_decoded =    302, tg =  33.81 t/s
+1.40.613.309 I slot print_timing: id  3 | task 2714 | n_decoded =    404, tg =  33.79 t/s
+1.43.626.389 I slot print_timing: id  3 | task 2714 | n_decoded =    505, tg =  33.74 t/s
+1.43.836.726 I slot print_timing: id  3 | task 2714 | prompt eval time =     196.12 ms /    43 tokens (    4.56 ms per token,   219.25 tokens per second)
+1.43.836.728 I slot print_timing: id  3 | task 2714 |        eval time =   15178.17 ms /   512 tokens (   29.64 ms per token,    33.73 tokens per second)
+1.43.836.729 I slot print_timing: id  3 | task 2714 |       total time =   15374.29 ms /   555 tokens
+1.43.836.729 I slot print_timing: id  3 | task 2714 |    graphs reused =       3183
+1.43.836.744 I slot      release: id  3 | task 2714 | stop processing: n_tokens = 554, truncated = 0
+1.43.836.751 I srv  update_slots: all slots are idle
+1.43.838.829 I srv  params_from_: Chat format: peg-gemma4
+1.43.838.932 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.229 (> 0.100 thold), f_keep = 0.020
+1.43.838.933 I srv  get_availabl: updating prompt cache
+1.43.838.970 W srv   prompt_save:  - saving prompt with length 554, total state size = 476.108 MiB (draft: 0.000 MiB)
+1.44.236.104 I srv          load:  - looking for better prompt, base f_keep = 0.020, sim = 0.229
+1.44.236.111 I srv        update:  - cache state: 7 prompts, 3076.584 MiB (limits: 8192.000 MiB, 4096 tokens, 9396 est)
+1.44.236.112 I srv        update:    - prompt 0x5613c2908210:     165 tokens, checkpoints:  1,   148.053 MiB
+1.44.236.112 I srv        update:    - prompt 0x5613c32a19f0:     557 tokens, checkpoints:  1,   484.937 MiB
+1.44.236.113 I srv        update:    - prompt 0x5613c25ef630:     566 tokens, checkpoints:  1,   492.672 MiB
+1.44.236.116 I srv        update:    - prompt 0x5613c25f09b0:     564 tokens, checkpoints:  1,   490.953 MiB
+1.44.236.126 I srv        update:    - prompt 0x5613c3286690:     569 tokens, checkpoints:  1,   495.250 MiB
+1.44.236.127 I srv        update:    - prompt 0x5613c295c830:     554 tokens, checkpoints:  1,   482.359 MiB
+1.44.236.128 I srv        update:    - prompt 0x5613c320f250:     554 tokens, checkpoints:  1,   482.359 MiB
+1.44.236.128 I srv  get_availabl: prompt cache update took 397.19 ms
+1.44.236.181 I slot launch_slot_: id  3 | task 3229 | processing task, is_child = 0
+1.44.236.182 I slot process_sing: id  0 | task -1 | saving idle slot to prompt cache
+1.44.236.183 I slot prompt_clear: id  0 | task -1 | clearing prompt with 0 tokens
+1.44.236.193 I slot process_sing: id  1 | task -1 | saving idle slot to prompt cache
+1.44.236.194 I slot prompt_clear: id  1 | task -1 | clearing prompt with 0 tokens
+1.44.236.200 I slot process_sing: id  2 | task -1 | saving idle slot to prompt cache
+1.44.236.200 I slot prompt_clear: id  2 | task -1 | clearing prompt with 0 tokens
+1.44.236.213 W slot update_slots: id  3 | task 3229 | erased invalidated context checkpoint (pos_min = 0, pos_max = 7, n_tokens = 8, n_swa = 1024, pos_next = 0, size = 6.251 MiB)
+1.44.283.457 I slot create_check: id  3 | task 3229 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 7, n_tokens = 8, size = 6.251 MiB)
+1.47.291.923 I slot print_timing: id  3 | task 3229 | n_decoded =    100, tg =  34.53 t/s
+1.50.299.951 I slot print_timing: id  3 | task 3229 | n_decoded =    203, tg =  34.38 t/s
+1.53.319.189 I slot print_timing: id  3 | task 3229 | n_decoded =    305, tg =  34.18 t/s
+1.56.334.931 I slot print_timing: id  3 | task 3229 | n_decoded =    407, tg =  34.09 t/s
+1.59.345.607 I slot print_timing: id  3 | task 3229 | n_decoded =    508, tg =  33.98 t/s
+1.59.465.731 I slot print_timing: id  3 | task 3229 | prompt eval time =     159.44 ms /    48 tokens (    3.32 ms per token,   301.06 tokens per second)
+1.59.465.734 I slot print_timing: id  3 | task 3229 |        eval time =   15070.08 ms /   512 tokens (   29.43 ms per token,    33.97 tokens per second)
+1.59.465.735 I slot print_timing: id  3 | task 3229 |       total time =   15229.51 ms /   560 tokens
+1.59.465.735 I slot print_timing: id  3 | task 3229 |    graphs reused =       3691
+1.59.465.751 I slot      release: id  3 | task 3229 | stop processing: n_tokens = 559, truncated = 0
+1.59.465.759 I srv  update_slots: all slots are idle
+1.59.467.455 I srv  params_from_: Chat format: peg-gemma4
+1.59.467.567 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.229 (> 0.100 thold), f_keep = 0.020
+1.59.467.569 I srv  get_availabl: updating prompt cache
+1.59.467.603 W srv   prompt_save:  - saving prompt with length 559, total state size = 480.405 MiB (draft: 0.000 MiB)
+2.00.005.951 I srv          load:  - looking for better prompt, base f_keep = 0.020, sim = 0.229
+2.00.005.957 I srv        update:  - cache state: 8 prompts, 3563.240 MiB (limits: 8192.000 MiB, 4096 tokens, 9398 est)
+2.00.005.958 I srv        update:    - prompt 0x5613c2908210:     165 tokens, checkpoints:  1,   148.053 MiB
+2.00.005.959 I srv        update:    - prompt 0x5613c32a19f0:     557 tokens, checkpoints:  1,   484.937 MiB
+2.00.005.959 I srv        update:    - prompt 0x5613c25ef630:     566 tokens, checkpoints:  1,   492.672 MiB
+2.00.005.959 I srv        update:    - prompt 0x5613c25f09b0:     564 tokens, checkpoints:  1,   490.953 MiB
+2.00.005.960 I srv        update:    - prompt 0x5613c3286690:     569 tokens, checkpoints:  1,   495.250 MiB
+2.00.005.960 I srv        update:    - prompt 0x5613c295c830:     554 tokens, checkpoints:  1,   482.359 MiB
+2.00.005.960 I srv        update:    - prompt 0x5613c320f250:     554 tokens, checkpoints:  1,   482.359 MiB
+2.00.005.961 I srv        update:    - prompt 0x5613c3205950:     559 tokens, checkpoints:  1,   486.656 MiB
+2.00.005.961 I srv  get_availabl: prompt cache update took 538.39 ms
+2.00.006.011 I slot launch_slot_: id  3 | task 3744 | processing task, is_child = 0
+2.00.006.011 I slot process_sing: id  0 | task -1 | saving idle slot to prompt cache
+2.00.006.012 I slot prompt_clear: id  0 | task -1 | clearing prompt with 0 tokens
+2.00.006.020 I slot process_sing: id  1 | task -1 | saving idle slot to prompt cache
+2.00.006.020 I slot prompt_clear: id  1 | task -1 | clearing prompt with 0 tokens
+2.00.006.025 I slot process_sing: id  2 | task -1 | saving idle slot to prompt cache
+2.00.006.025 I slot prompt_clear: id  2 | task -1 | clearing prompt with 0 tokens
+2.00.006.037 W slot update_slots: id  3 | task 3744 | erased invalidated context checkpoint (pos_min = 0, pos_max = 7, n_tokens = 8, n_swa = 1024, pos_next = 0, size = 6.251 MiB)
+2.00.053.431 I slot create_check: id  3 | task 3744 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 7, n_tokens = 8, size = 6.251 MiB)
+2.03.062.931 I slot print_timing: id  3 | task 3744 | n_decoded =    100, tg =  34.51 t/s
+2.06.071.379 I slot print_timing: id  3 | task 3744 | n_decoded =    203, tg =  34.37 t/s
+2.09.092.642 I slot print_timing: id  3 | task 3744 | n_decoded =    305, tg =  34.17 t/s
+2.12.112.546 I slot print_timing: id  3 | task 3744 | n_decoded =    407, tg =  34.07 t/s
+2.15.126.773 I slot print_timing: id  3 | task 3744 | n_decoded =    508, tg =  33.95 t/s
+2.15.246.745 I slot print_timing: id  3 | task 3744 | prompt eval time =     159.54 ms /    48 tokens (    3.32 ms per token,   300.87 tokens per second)
+2.15.246.747 I slot print_timing: id  3 | task 3744 |        eval time =   15081.17 ms /   512 tokens (   29.46 ms per token,    33.95 tokens per second)
+2.15.246.748 I slot print_timing: id  3 | task 3744 |       total time =   15240.70 ms /   560 tokens
+2.15.246.749 I slot print_timing: id  3 | task 3744 |    graphs reused =       4199
+2.15.246.762 I slot      release: id  3 | task 3744 | stop processing: n_tokens = 559, truncated = 0
+2.15.246.769 I srv  update_slots: all slots are idle
+2.15.248.726 I srv  params_from_: Chat format: peg-gemma4
+2.15.248.836 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.162 (> 0.100 thold), f_keep = 0.020
+2.15.248.838 I srv  get_availabl: updating prompt cache
+2.15.248.909 W srv   prompt_save:  - saving prompt with length 559, total state size = 480.405 MiB (draft: 0.000 MiB)
+2.15.471.911 I srv          load:  - looking for better prompt, base f_keep = 0.020, sim = 0.162
+2.15.471.919 I srv        update:  - cache state: 9 prompts, 4049.896 MiB (limits: 8192.000 MiB, 4096 tokens, 9399 est)
+2.15.471.920 I srv        update:    - prompt 0x5613c2908210:     165 tokens, checkpoints:  1,   148.053 MiB
+2.15.471.921 I srv        update:    - prompt 0x5613c32a19f0:     557 tokens, checkpoints:  1,   484.937 MiB
+2.15.471.924 I srv        update:    - prompt 0x5613c25ef630:     566 tokens, checkpoints:  1,   492.672 MiB
+2.15.471.929 I srv        update:    - prompt 0x5613c25f09b0:     564 tokens, checkpoints:  1,   490.953 MiB
+2.15.471.930 I srv        update:    - prompt 0x5613c3286690:     569 tokens, checkpoints:  1,   495.250 MiB
+2.15.471.931 I srv        update:    - prompt 0x5613c295c830:     554 tokens, checkpoints:  1,   482.359 MiB
+2.15.471.931 I srv        update:    - prompt 0x5613c320f250:     554 tokens, checkpoints:  1,   482.359 MiB
+2.15.471.932 I srv        update:    - prompt 0x5613c3205950:     559 tokens, checkpoints:  1,   486.656 MiB
+2.15.471.932 I srv        update:    - prompt 0x5613c32b3830:     559 tokens, checkpoints:  1,   486.656 MiB
+2.15.471.933 I srv  get_availabl: prompt cache update took 223.09 ms
+2.15.471.989 I slot launch_slot_: id  3 | task 4259 | processing task, is_child = 0
+2.15.471.989 I slot process_sing: id  0 | task -1 | saving idle slot to prompt cache
+2.15.471.990 I slot prompt_clear: id  0 | task -1 | clearing prompt with 0 tokens
+2.15.472.000 I slot process_sing: id  1 | task -1 | saving idle slot to prompt cache
+2.15.472.000 I slot prompt_clear: id  1 | task -1 | clearing prompt with 0 tokens
+2.15.472.005 I slot process_sing: id  2 | task -1 | saving idle slot to prompt cache
+2.15.472.005 I slot prompt_clear: id  2 | task -1 | clearing prompt with 0 tokens
+2.15.472.020 W slot update_slots: id  3 | task 4259 | erased invalidated context checkpoint (pos_min = 0, pos_max = 7, n_tokens = 8, n_swa = 1024, pos_next = 0, size = 6.251 MiB)
+2.15.520.083 I slot create_check: id  3 | task 4259 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 7, n_tokens = 8, size = 6.251 MiB)
+2.18.591.662 I slot print_timing: id  3 | task 4259 | n_decoded =    100, tg =  34.32 t/s
+2.21.591.699 I slot print_timing: id  3 | task 4259 | n_decoded =    202, tg =  34.16 t/s
+2.24.613.613 I slot print_timing: id  3 | task 4259 | n_decoded =    304, tg =  34.02 t/s
+2.27.635.722 I slot print_timing: id  3 | task 4259 | n_decoded =    406, tg =  33.95 t/s
+2.30.662.866 I slot print_timing: id  3 | task 4259 | n_decoded =    507, tg =  33.83 t/s
+2.30.813.487 I slot print_timing: id  3 | task 4259 | prompt eval time =     206.22 ms /    68 tokens (    3.03 ms per token,   329.74 tokens per second)
+2.30.813.490 I slot print_timing: id  3 | task 4259 |        eval time =   15135.24 ms /   512 tokens (   29.56 ms per token,    33.83 tokens per second)
+2.30.813.490 I slot print_timing: id  3 | task 4259 |       total time =   15341.47 ms /   580 tokens
+2.30.813.491 I slot print_timing: id  3 | task 4259 |    graphs reused =       4707
+2.30.813.612 I slot      release: id  3 | task 4259 | stop processing: n_tokens = 579, truncated = 0
+2.30.813.620 I srv  update_slots: all slots are idle
+2.30.821.059 I srv  params_from_: Chat format: peg-gemma4
+2.30.821.315 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.147 (> 0.100 thold), f_keep = 0.019
+2.30.821.318 I srv  get_availabl: updating prompt cache
+2.30.821.357 W srv   prompt_save:  - saving prompt with length 579, total state size = 497.593 MiB (draft: 0.000 MiB)
+2.31.187.005 I srv          load:  - looking for better prompt, base f_keep = 0.019, sim = 0.147
+2.31.187.112 I srv        update:  - cache state: 10 prompts, 4553.740 MiB (limits: 8192.000 MiB, 4096 tokens, 9401 est)
+2.31.187.114 I srv        update:    - prompt 0x5613c2908210:     165 tokens, checkpoints:  1,   148.053 MiB
+2.31.187.115 I srv        update:    - prompt 0x5613c32a19f0:     557 tokens, checkpoints:  1,   484.937 MiB
+2.31.187.116 I srv        update:    - prompt 0x5613c25ef630:     566 tokens, checkpoints:  1,   492.672 MiB
+2.31.187.116 I srv        update:    - prompt 0x5613c25f09b0:     564 tokens, checkpoints:  1,   490.953 MiB
+2.31.187.117 I srv        update:    - prompt 0x5613c3286690:     569 tokens, checkpoints:  1,   495.250 MiB
+2.31.187.117 I srv        update:    - prompt 0x5613c295c830:     554 tokens, checkpoints:  1,   482.359 MiB
+2.31.187.118 I srv        update:    - prompt 0x5613c320f250:     554 tokens, checkpoints:  1,   482.359 MiB
+2.31.187.118 I srv        update:    - prompt 0x5613c3205950:     559 tokens, checkpoints:  1,   486.656 MiB
+2.31.187.118 I srv        update:    - prompt 0x5613c32b3830:     559 tokens, checkpoints:  1,   486.656 MiB
+2.31.187.119 I srv        update:    - prompt 0x5613c32a1eb0:     579 tokens, checkpoints:  1,   503.844 MiB
+2.31.187.120 I srv  get_availabl: prompt cache update took 365.80 ms
+2.31.187.437 I slot launch_slot_: id  3 | task 4774 | processing task, is_child = 0
+2.31.187.439 I slot process_sing: id  0 | task -1 | saving idle slot to prompt cache
+2.31.187.440 I slot prompt_clear: id  0 | task -1 | clearing prompt with 0 tokens
+2.31.187.454 I slot process_sing: id  1 | task -1 | saving idle slot to prompt cache
+2.31.187.457 I slot prompt_clear: id  1 | task -1 | clearing prompt with 0 tokens
+2.31.187.462 I slot process_sing: id  2 | task -1 | saving idle slot to prompt cache
+2.31.187.462 I slot prompt_clear: id  2 | task -1 | clearing prompt with 0 tokens
+2.31.187.474 W slot update_slots: id  3 | task 4774 | erased invalidated context checkpoint (pos_min = 0, pos_max = 7, n_tokens = 8, n_swa = 1024, pos_next = 0, size = 6.251 MiB)
+2.31.237.342 I slot create_check: id  3 | task 4774 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 7, n_tokens = 8, size = 6.251 MiB)
+2.34.452.942 I slot print_timing: id  3 | task 4774 | n_decoded =    100, tg =  32.41 t/s
+2.37.478.542 I slot print_timing: id  3 | task 4774 | n_decoded =    203, tg =  33.22 t/s
+2.40.501.157 I slot print_timing: id  3 | task 4774 | n_decoded =    305, tg =  33.39 t/s
+2.43.525.034 I slot print_timing: id  3 | task 4774 | n_decoded =    407, tg =  33.48 t/s
+2.46.525.879 I slot print_timing: id  3 | task 4774 | n_decoded =    507, tg =  33.45 t/s
+2.46.676.565 I slot print_timing: id  3 | task 4774 | prompt eval time =     180.00 ms /    75 tokens (    2.40 ms per token,   416.66 tokens per second)
+2.46.676.568 I slot print_timing: id  3 | task 4774 |        eval time =   15309.08 ms /   512 tokens (   29.90 ms per token,    33.44 tokens per second)
+2.46.676.569 I slot print_timing: id  3 | task 4774 |       total time =   15489.09 ms /   587 tokens
+2.46.676.570 I slot print_timing: id  3 | task 4774 |    graphs reused =       5215
+2.46.676.617 I slot      release: id  3 | task 4774 | stop processing: n_tokens = 586, truncated = 0
+2.46.676.625 I srv  update_slots: all slots are idle
+2.46.699.725 I srv    operator(): operator(): cleaning up before exit...

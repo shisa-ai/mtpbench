@@ -1,0 +1,19 @@
+mode=base
+model=/models/gguf/Qwen3.6-27B-Q4_K_M.gguf
+url=http://127.0.0.1:8001
+cache_k=f16
+cache_v=f16
+log=/home/lhl/mtpbench/runs/cache-sweep-20260519-040644/cache-f16/server-base.log
+0.00.035.706 I log_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.035.709 I device_info:
+0.00.035.728 I   - ROCm0   : AMD Radeon Pro W7900 (46064 MiB, 46026 MiB free)
+0.00.035.732 I   - CPU     : AMD EPYC 9274F 24-Core Processor (128467 MiB, 128467 MiB free)
+0.00.035.768 I system_info: n_threads = 24 (n_threads_batch = 24) / 48 | ROCm : NO_VMM = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.035.771 I srv          main: n_parallel is set to auto, using n_parallel = 4 and kv_unified = true
+0.00.035.810 I srv          init: running without SSL
+0.00.035.847 I srv          init: using 47 threads for HTTP server
+0.00.035.912 I srv         start: binding port with default address family
+0.00.037.092 I srv          main: loading model
+0.00.037.101 I srv    load_model: loading model '/models/gguf/Qwen3.6-27B-Q4_K_M.gguf'
+0.00.037.122 I common_init_result: fitting params to device memory ...
+0.00.037.122 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
